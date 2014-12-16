@@ -117,7 +117,7 @@ There are a couple of things to say about this:
 
 ![Angles in Dare][FIG:angles]
 
-  * Player#accelerate makes use of the `offset_x`/`offset_y` methods. They are similar to what some people use sin/cos for: For example, if something moved 100 pixels at an angle of 30°, it would pass `offset_x(30, 100)` pixels horizontally and `offset_y(30, 100)` pixels vertically.
+  * Player#accelerate makes use of the `offset_x`/`offset_y` methods. They are similar to what some people use sin/cos for: For example, if something moved 100 pixels at an angle of 60°, it would pass `offset_x(60, 100)` pixels horizontally and `offset_y(60, 100)` pixels vertically.
   * Note that `draw_rot` puts the *center* of the image at (x; y) - *not* the upper left corner as draw does! This can be controlled by the `:center_x`/`:center_y` options if you want.
   * The player is drawn on top of the background image because it was drawn after the background image.  We'll figure out a better scheme for draw order later.
   * Also, see the [rdoc][] for all drawing methods and arguments.
@@ -159,7 +159,7 @@ Game.new.run!
 ```
 
 As you can see, we have introduced keyboard input!
-Similar to `update` and `draw`, `Dare::Window` provides the method `button_down?(id)` which returns true if the id is the same as a key currently being pressed. (For a list of predefined button constants, see [rdoc][]).
+Similar to `update` and `draw`, `Dare::Window` provides the method `button_down?(id)` which returns `true` if the id is the same as a key currently being pressed. (For a list of predefined button constants, see [rdoc][]).
 If you run this lesson's code, you should be able to fly around!
 
 ### 3. Simple animations
@@ -199,7 +199,7 @@ class Player
   end
 
   def collect_stars(stars)
-    if stars.reject! {|star| Dare.distance(@x, @y, star.x, star.y) < 35 } then
+    if stars.reject! {|star| Dare.distance(@x, @y, star.x, star.y) < 35 }
       @score += 1
     end
   end
@@ -220,7 +220,7 @@ class Game < Dare::Window
     @player = Player.new
     @player.warp(320, 240)
 
-    @star_anim = Dare::Image.load_tiles("assets/Star.png", 25)
+    @star_anim = Dare::Image.load_tiles("assets/Star.png", width: 25)
     @stars = []
   end
 
