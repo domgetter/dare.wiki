@@ -63,7 +63,7 @@ Game.new.run!
 
 `Dare::Image#initialize` takes one argument (plus an options hash). Like all drawable media resources, it is tied to a canvas, and by default, this is the one you already have (but you can use the `:canvas` option to pass a different one). All of Dare's drawable resources need a canvas for initialization and will hold an internal reference to that canvas. Second, the file name of the image file is given.  You can either pass an absolute URL, or a relative path to the resulting js file.
 
-As mentioned in the last lesson, Window's `draw` method is the place to draw everything, so this is the place for us to draw our background image.
+As mentioned in the last lesson, Game's `draw` method is the place to draw everything, so this is the place for us to draw our background image.
 
 There are no required arguments since we'll be drawing with the defaults (starting at the top left on the default canvas).
 
@@ -118,7 +118,7 @@ There are a couple of things to say about this:
 ![Angles in Dare][FIG:angles]
 
   * Player#accelerate makes use of the `offset_x`/`offset_y` methods. They are similar to what some people use sin/cos for: For example, if something moved 100 pixels at an angle of 60°, it would pass `offset_x(60, 100)` pixels horizontally and `offset_y(60, 100)` pixels vertically.
-  * Note that `draw_rot` puts the *center* of the image at (x; y) - *not* the upper left corner as draw does! This can be controlled by the `:center_x`/`:center_y` options if you want.
+  * Note that `draw_rot` puts the *center* of the image at (x; y) - *not* the upper left corner as draw does!
   * The player is drawn on top of the background image because it was drawn after the background image.  We'll figure out a better scheme for draw order later.
   * Also, see the [rdoc][] for all drawing methods and arguments.
 
