@@ -1,10 +1,14 @@
 # Ruby Tutorial
 
+##Disclaimer
+
+This is a modified version of [Gosu's Tutorial wiki page](https://github.com/jlnr/gosu/wiki/Ruby-Tutorial).  Please go [check out that gem](https://github.com/jlnr/gosu)!
+
 ## Source code
 
 This and other example games are included with the rest of the library.
 
-If you don't have an editor that supports direct execution (TextMate, SciTE, ViM, SublimeText, etc.), `cd` into the directory and run it via `ruby Tutorial.rb`.
+If you don't have an editor that supports direct execution (TextMate, SciTE, ViM, SublimeText, etc.), `cd` into the directory and create the js file with `rake build` and then open tutorial.html in your favorite browser.
 
 ## Down to Business
 ### 1. Overriding `Window`'s methods
@@ -93,8 +97,8 @@ class Player
   end
   
   def accelerate
-    @vel_x += Dare::offset_x(@angle, 0.5)
-    @vel_y += Dare::offset_y(@angle, 0.5)
+    @vel_x += Dare.offset_x(@angle, 0.5)
+    @vel_y += Dare.offset_y(@angle, 0.5)
   end
   
   def move
@@ -174,20 +178,21 @@ class Star
 
   def initialize(animation)
     @animation = animation
+    @creation_time = Dare.ms
     @x = rand 640
     @y = rand 480
   end
 
   def draw  
-    img = @animation[(Dare.ms/100).to_i % @animation.size];
-    img.draw(@x - img.width / 2.0, @y - img.height / 2.0)
+    img = @animation[((Dare.ms-@creation_time)/100).to_i % @animation.size];
+    img.draw_rot(@x, @y)
   end
 end
 ```
 
 Since we don't want each and every star to load the animation again, we can't do that in its constructor, but rather pass it in from somewhere else. (The Window will load the animation in about three paragraphs.)
 
-To show a different frame of the stars' animation every 100 milliseconds, the time returned by `Dare::ms` is divided by 100 and then modulo-ed down to the number of frames (we also use to_i since javascript will treat the /100 like a float). This very image is then drawn centered at the star's position.
+To show a different frame of the stars' animation every 100 milliseconds, the time returned by `Dare::ms` is divided by 100 and then modulo-ed down to the number of frames (we also use to_i since javascript will treat the /100 like a float). We also want to subtract the time at which the star was born, so that they all spin separately.  This very image is then drawn centered at the star's position.
 
 Now let's add easy code to the player to collect away stars from an array:
 
@@ -220,7 +225,7 @@ class Game < Dare::Window
     @player = Player.new
     @player.warp(320, 240)
 
-    @star_anim = Dare::Image.load_tiles("assets/Star.png", width: 25)
+    @star_animation = Dare::Image.load_tiles("assets/Star.png", width: 25)
     @stars = []
   end
 
@@ -230,7 +235,7 @@ class Game < Dare::Window
     @player.collect_stars(@stars)
 
     if rand(100) < 4 and @stars.size < 25
-      @stars << Star.new(@star_anim)
+      @stars << Star.new(@star_animation)
     end
   end
 
@@ -252,7 +257,7 @@ Finally, we want to draw the current score using a font and play a 'beep' sound 
 class Game < Dare::Window
   def initialize
     ...
-    @font = Dare::Font.new("Arial", size: 20, color: 'yellow')
+    @font = Dare::Font.new(font: "Arial", size: 20, color: 'yellow')
   end
 
   ...
@@ -270,33 +275,27 @@ What's left for the player? Right: A counter for the score, loading the sound an
 
 ```ruby
 class Player
-  attr_reader :score
 
-  def initialize(window)
+  def initialize
     @image = Dare::Image.new("assets/Starfighter.png")
-    @beep = Dare::Sound.new("assets/Beep.wav")
-    @x = @y = @vel_x = @vel_y = 0
-    @angle = 90
+    @grab_star_beep = Dare::Sound.new("assets/Beep.wav", overlap: 3)
+    @x = @y = @vel_x = @vel_y = 0.0
+    @angle = 90.0
     @score = 0
   end
 
   ...
 
   def collect_stars(stars)
-    stars.reject! do |star|
-      if Dare.distance(@x, @y, star.x, star.y) < 35
-        @score += 10
-        @beep.play
-        true
-      else
-        false
-      end
+    if stars.reject! {|star| Dare.distance(@x, @y, star.x, star.y) < 35}
+      @score += 10
+      @grab_star_beep.play
     end
   end
 end
 ```
 
-As you can see, loading and playing sound effects couldn't be easier! See the [rdoc][] for more powerful ways of playing back sounds - fiddle around with volume, etc.
+As you can see, loading and playing sound effects couldn't be easier! The overlap option lets more than one of the *same sound* play at once. Don't worry, you can play two *different* sounds at once without specifying the overlap! See the [rdoc][] for other ways of playing back sounds - volume, looping, etc.
 
 That's it! Everything else is up to your imagination.
 
