@@ -39,7 +39,7 @@ The constructor initializes the `Dare::Window` base class. The parameters shown 
 
 `draw` is called afterwards and whenever the window needs repainting for other reasons, and may also be skipped every other time if the FPS go too low. It should contain the code to redraw the whole screen, and no logic whatsoever.
 
-Then follows the main program. A window is created and its `run!` method is called, which does not return until the window/tab has been closed by the user or its own code. Tada! - now you have a small white canvas with a title of your choice, and a nice little border!
+Then follows the main program. A window is created and its `run!` method is called, which does not return until the window/tab has been closed by the user or its own code. Tada! - go run `rake build` and refresh your browser and now you have a small white canvas with a title of your choice, and a nice little border!
 
 ### 2. Using Images
 
@@ -69,7 +69,7 @@ Game.new.run!
 
 As mentioned in the last lesson, Game's `draw` method is the place to draw everything, so this is the place for us to draw our background image.
 
-There are no required arguments since we'll be drawing with the defaults (starting at the top left on the default canvas).
+There are no required arguments since we'll be drawing with the defaults (starting at the top left on the default canvas).  Don't forget to `rake build` and refresh!
 
 #### 2.1 Player & movement
 
@@ -164,7 +164,7 @@ Game.new.run!
 
 As you can see, we have introduced keyboard input!
 Similar to `update` and `draw`, `Dare::Window` provides the method `button_down?(id)` which returns `true` if the id is the same as a key currently being pressed. (For a list of predefined button constants, see [rdoc][]).
-If you run this lesson's code, you should be able to fly around!
+If you `rake build` and refresh your browser, you should be able to fly around!
 
 ### 3. Simple animations
 
@@ -247,7 +247,7 @@ class Game < Dare::Window
   ...
 ```
 
-Done! You can now collect stars.
+Done! After a `rake build` and a refresh, you can now collect stars!
 
 ### 4. Text and sound
 
