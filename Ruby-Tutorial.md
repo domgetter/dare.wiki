@@ -11,7 +11,31 @@ This and other example games are included with the rest of the library.
 If you don't have an editor that supports direct execution (TextMate, SciTE, ViM, SublimeText, etc.), `cd` into the directory and create the js file with `rake build` and then open tutorial.html in your favorite browser.
 
 ## Down to Business
-### 1. Overriding `Window`'s methods
+
+### Installation
+
+Install the dare gem using rubygems
+
+```bash
+$ gem install dare
+```
+
+After that's done, use dare to create a new directory with some staring files
+
+```bash
+$ dare new game
+    create  game/Gemfile
+    create  game/Rakefile
+    create  game/game.rb
+    create  game/game.html
+$ cd game
+game$ rake build
+game$
+```
+
+You can now open game.html in your browser!
+
+### Overriding `Window`'s methods
 
 The easiest way to create a complete Dare application is to write a new class that inherits from `Dare::Window` (see the reference for a complete description of its interface). Here's how a minimal `Game` class might look:
 
@@ -41,7 +65,7 @@ The constructor initializes the `Dare::Window` base class. The parameters shown 
 
 Then follows the main program. A window is created and its `run!` method is called, which does not return until the window/tab has been closed by the user or its own code. Tada! - go run `rake build` and refresh your browser and now you have a small white canvas with a title of your choice, and a nice little border!
 
-### 2. Using Images
+### Using Images
 
 ```ruby
 require 'dare'
@@ -71,7 +95,7 @@ As mentioned in the last lesson, Game's `draw` method is the place to draw every
 
 There are no required arguments since we'll be drawing with the defaults (starting at the top left on the default canvas).  Don't forget to `rake build` and refresh!
 
-#### 2.1 Player & movement
+#### Player & movement
 
 Here comes a simple player class:
 
@@ -126,7 +150,7 @@ There are a couple of things to say about this:
   * The player is drawn on top of the background image because it was drawn after the background image.  We'll figure out a better scheme for draw order later.
   * Also, see the [rdoc][] for all drawing methods and arguments.
 
-#### 2.2 Integrating Player with the Window
+### Integrating Player with the Window
 
 ```ruby
 class Game < Dare::Window
@@ -166,7 +190,7 @@ As you can see, we have introduced keyboard input!
 Similar to `update` and `draw`, `Dare::Window` provides the method `button_down?(id)` which returns `true` if the id is the same as a key currently being pressed. (For a list of predefined button constants, see [rdoc][]).
 If you `rake build` and refresh your browser, you should be able to fly around!
 
-### 3. Simple animations
+### Simple animations
 
 What is an animation? A sequence of images - so we'll use Ruby's built in Arrays to store them. (For a real game, there is no way around writing some classes that fit the game's individual needs, but we'll get away with this simple solution for now.)
 
@@ -249,7 +273,7 @@ class Game < Dare::Window
 
 Done! After a `rake build` and a refresh, you can now collect stars!
 
-### 4. Text and sound
+### Text and sound
 
 Finally, we want to draw the current score using a font and play a 'beep' sound every time the player collects a star. The Window will handle the text part, loading a font 20 pixels high:
 
