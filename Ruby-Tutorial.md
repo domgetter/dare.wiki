@@ -4,6 +4,10 @@
 
 This is a modified version of [Gosu's Tutorial wiki page](https://github.com/jlnr/gosu/wiki/Ruby-Tutorial).  Please go [check out that gem](https://github.com/jlnr/gosu)!
 
+## Live Demo
+
+If you're impatient, here's a link to a live demo of this game: http://nicklink483.github.io/dare/tutorial.html
+
 ## Source code
 
 This and other example games are included with the rest of the library.
@@ -29,6 +33,7 @@ $ dare new game
     create  game/game.rb
     create  game/game.html
 $ cd game
+game$ bundle install
 game$ rake build
 game$
 ```
