@@ -33,7 +33,6 @@ $ dare new game
     create  game/game.rb
     create  game/game.html
 $ cd game
-game$ bundle install
 game$ rake build
 game$
 ```
