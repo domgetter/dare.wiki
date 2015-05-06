@@ -6,7 +6,7 @@ This is a modified version of [Gosu's Tutorial wiki page](https://github.com/jln
 
 ## Live Demo
 
-If you're impatient, here's a link to a live demo of this game: http://nicklink483.github.io/dare/tutorial.html
+If you're impatient, here's a link to a live demo of this game: http://domgetter.github.io/dare/tutorial.html
 
 ## Source code
 
@@ -325,7 +325,7 @@ end
 
 As you can see, loading and playing sound effects couldn't be easier! The overlap option lets more than one of the *same sound* play at once. Don't worry, you can play two *different* sounds at once without specifying the overlap! See the [rdoc][] for other ways of playing back sounds - volume, looping, etc.
 
-That's it! Everything else is up to your imagination.  Also, to see a live demo of this tutorial, check out this page: http://nicklink483.github.io/dare/tutorial.html
+That's it! Everything else is up to your imagination.  Also, to see a live demo of this tutorial, check out this page: http://domgetter.github.io/dare/tutorial.html
 
 [rdoc]: http://www.rubydoc.info/gems/dare "Dare RubyDoc Reference Documentation"
-[FIG:angles]: https://github.com/nicklink483/dare/blob/master/tutorial/offset.png
+[FIG:angles]: https://github.com/domgetter/dare/blob/master/tutorial/offset.png
